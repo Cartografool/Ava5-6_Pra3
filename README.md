@@ -1,16 +1,175 @@
-# React + Vite
+# Sistema de Gerenciamento de Produtos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto desenvolvido para a prática de Desenvolvimento Web utilizando React no frontend, Node.js com Express no backend e MongoDB para armazenamento dos dados.
 
-Currently, two official plugins are available:
+A aplicação permite cadastrar, listar, editar e excluir produtos através de uma API REST.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologias
 
-## React Compiler
+### Frontend
+- React
+- Vite
+- Axios
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Backend
+- Node.js
+- Express
+- Mongoose
+- Cors
 
-## Expanding the ESLint configuration
+### Banco de dados
+- MongoDB
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Funcionalidades
+
+- Cadastro de produtos
+- Listagem de produtos
+- Edição de produtos
+- Exclusão de produtos
+- Validação dos campos obrigatórios
+- Integração entre frontend e backend
+
+---
+
+## Estrutura do projeto
+
+```
+Ava5e6
+│
+├── backend
+│   ├── src
+│   │   ├── controllers
+│   │   ├── database
+│   │   ├── models
+│   │   ├── repositories
+│   │   ├── routes
+│   │   ├── services
+│   │   └── server.js
+│   └── package.json
+│
+└── frontend
+    ├── src
+    │   ├── components
+    │   ├── Pages
+    │   ├── services
+    │   └── App.jsx
+    └── package.json
+```
+
+---
+
+## Como executar
+
+### Backend
+
+Entre na pasta:
+
+```bash
+cd backend
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Crie um arquivo `.env` com a conexão do MongoDB:
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/produtos
+```
+
+Inicie o servidor:
+
+```bash
+npm run start:dev
+```
+
+---
+
+### Frontend
+
+Entre na pasta do frontend:
+
+```bash
+cd frontend
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Execute:
+
+```bash
+npm run dev
+```
+
+---
+
+## Rotas da API
+
+### Buscar produtos
+
+```
+GET /api/produtos
+```
+
+### Cadastrar produto
+
+```
+POST /api/produtos
+```
+
+Exemplo:
+
+```json
+{
+  "name": "Notebook",
+  "price": 3500,
+  "category": "Informática"
+}
+```
+
+### Editar produto
+
+```
+PUT /api/produtos/:id
+```
+
+### Excluir produto
+
+```
+DELETE /api/produtos/:id
+```
+
+---
+
+## Organização do backend
+
+O backend foi separado em camadas para facilitar a manutenção do código.
+
+- **Routes:** definição das rotas da API.
+- **Controllers:** recebem as requisições e retornam as respostas.
+- **Services:** concentram as validações e regras de negócio.
+- **Repositories:** realizam o acesso ao banco de dados.
+- **Models:** definem a estrutura dos documentos do MongoDB.
+
+---
+
+## Observações
+
+Para executar o projeto é necessário ter o MongoDB em funcionamento (localmente ou pelo MongoDB Atlas) e configurar corretamente a variável `MONGO_URI` no arquivo `.env`.
+
+---
+
+## Autor
+
+Marcos Lopes
+
+GitHub: https://github.com/Cartografool
